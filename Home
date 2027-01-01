@@ -3,169 +3,372 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ESSA Community Hub</title>
+  <title>🐾 ESSA Community Hub</title>
   <style>
+    :root {
+      --bg: #fdf6f9;
+      --card: #ffffff;
+      --primary: #ff7eb3;
+      --secondary: #7afcff;
+      --accent: #a78bfa;
+      --text: #3b3042;
+    }
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f3f7f4;
-      color: #2c3e35;
+      font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #fce7f3 0%, #e0e7ff 50%, #dcfce7 100%);
+      color: var(--text);
       margin: 0;
-      padding: 20px;
+      padding: 16px;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-    header {
-      text-align: center;
-      background: #ffffff;
-      padding: 25px;
-      border-radius: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      max-width: 500px;
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      padding: 12px 20px;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      max-width: 520px;
       width: 100%;
-      margin-bottom: 20px;
+      box-sizing: border-box;
+      margin-bottom: 16px;
     }
-    h1 {
-      margin: 0 0 10px 0;
-      color: #3a7d5c;
+    .coin-badge {
+      background: #fef08a;
+      border: 2px solid #eab308;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      max-width: 520px;
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .nav-btn {
+      background: white;
+      border: 2px solid #e9d5ff;
+      padding: 10px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      color: var(--text);
+      transition: 0.2s;
+    }
+    .nav-btn.active {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      transform: scale(1.05);
+    }
+    .screen {
+      display: none;
+      max-width: 520px;
+      width: 100%;
+      animation: popIn 0.25s ease;
+    }
+    .screen.active { display: block; }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .box {
+      background: white;
+      padding: 22px;
+      border-radius: 24px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+      margin-bottom: 16px;
+      text-align: center;
     }
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 15px;
-      max-width: 500px;
-      width: 100%;
-      margin-bottom: 25px;
+      gap: 14px;
     }
-    .card {
-      background: #ffffff;
-      padding: 20px;
-      border-radius: 16px;
+    .app-card {
+      background: white;
+      padding: 20px 14px;
+      border-radius: 22px;
       text-align: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
       cursor: pointer;
-      transition: transform 0.2s;
+      border: 3px solid transparent;
+      transition: 0.2s;
     }
-    .card:hover {
-      transform: translateY(-3px);
-      background-color: #eaf5ee;
+    .app-card:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--primary);
     }
-    .icon {
-      font-size: 32px;
-      margin-bottom: 8px;
+    .app-icon { font-size: 40px; display: block; margin-bottom: 8px; }
+    .pet-stage {
+      font-size: 85px;
+      margin: 15px 0;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s;
+      display: inline-block;
     }
-    .post-box {
-      background: #ffffff;
-      padding: 20px;
+    .pet-stage:active { transform: scale(1.25) rotate(8deg); }
+    .meter-wrap {
+      background: #f3e8ff;
       border-radius: 20px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-      max-width: 500px;
-      width: 100%;
+      height: 18px;
+      overflow: hidden;
+      margin: 10px 0 18px;
     }
-    input, textarea {
+    .meter-fill {
+      background: linear-gradient(90deg, #f472b6, #a78bfa);
+      height: 100%;
+      width: 70%;
+      transition: width 0.3s;
+    }
+    .action-btn {
+      background: linear-gradient(135deg, #f472b6, #a78bfa);
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      margin: 5px;
+      font-family: inherit;
+      box-shadow: 0 4px 10px rgba(167, 139, 250, 0.4);
+    }
+    .action-btn:active { transform: scale(0.95); }
+    .breathe-circle {
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle, #bae6fd, #a78bfa);
+      border-radius: 50%;
+      margin: 25px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      animation: breathe 8s infinite ease-in-out;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(0.85); }
+      50% { transform: scale(1.3); }
+    }
+    input, textarea, select {
       width: 100%;
-      padding: 10px;
+      padding: 12px;
       margin: 8px 0;
-      border: 1px solid #cce0d4;
-      border-radius: 10px;
+      border: 2px solid #e9d5ff;
+      border-radius: 14px;
       box-sizing: border-box;
       font-family: inherit;
     }
-    button {
-      background-color: #4caf7d;
-      color: white;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-weight: bold;
-      cursor: pointer;
-      width: 100%;
-      font-size: 16px;
-    }
-    button:hover {
-      background-color: #3d9468;
-    }
     .post {
-      background: #f8fbf9;
-      border-left: 4px solid #4caf7d;
+      background: #faf5ff;
+      border-left: 5px solid #a78bfa;
       padding: 12px;
-      border-radius: 8px;
+      border-radius: 12px;
       margin-top: 12px;
-    }
-    .post-author {
-      font-weight: bold;
-      color: #3a7d5c;
-      font-size: 14px;
+      text-align: left;
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>🐾 ESSA Community Hub</h1>
-    <p>Welcome! A cozy space for you and your Emotional Support Stuffed Animals.</p>
-  </header>
+  <div class="top-bar">
+    <strong>🐾 ESSA World</strong>
+    <div class="coin-badge">🪙 <span id="coins">50</span> Coins</div>
+  </div>
 
-  <div class="grid">
-    <div class="card" onclick="alert('ESSA Care Log coming soon!')">
-      <div class="icon">🧸</div>
-      <strong>My ESSAs</strong>
-      <p style="font-size: 13px; margin: 5px 0 0;">Profile & care log</p>
+  <div class="nav-pills">
+    <button class="nav-btn active" onclick="switchTab('home', this)">🏠 Hub</button>
+    <button class="nav-btn" onclick="switchTab('care', this)">🧸 Care Room</button>
+    <button class="nav-btn" onclick="switchTab('calm', this)">🌿 Calm Zone</button>
+    <button class="nav-btn" onclick="switchTab('wall', this)">💬 Check-In</button>
+    <button class="nav-btn" onclick="switchTab('save', this)">💾 Backup</button>
+  </div>
+
+  <!-- HOME HUB -->
+  <div id="home" class="screen active">
+    <div class="box">
+      <h2 style="margin-top:0; color:#9333ea;">✨ Welcome to ESSA Community Hub!</h2>
+      <p>Tap an app below to hang out with your ESSA, earn coins, and relax.</p>
     </div>
-    <div class="card" onclick="alert('Calming Breathing Tool coming soon!')">
-      <div class="icon">🌿</div>
-      <strong>Calm Corner</strong>
-      <p style="font-size: 13px; margin: 5px 0 0;">Breathing & comfort</p>
-    </div>
-    <div class="card" onclick="alert('Plushie Mini-Game coming soon!')">
-      <div class="icon">🎮</div>
-      <strong>Mini-Games</strong>
-      <p style="font-size: 13px; margin: 5px 0 0;">Play & earn treats</p>
-    </div>
-    <div class="card" onclick="alert('Updates Board coming soon!')">
-      <div class="icon">📢</div>
-      <strong>Updates</strong>
-      <p style="font-size: 13px; margin: 5px 0 0;">What's new in the Hub</p>
+    <div class="grid">
+      <div class="app-card" onclick="switchTab('care', document.querySelectorAll('.nav-btn')[1])">
+        <span class="app-icon">🐶</span>
+        <strong>ESSA Care Room</strong>
+        <p style="font-size:12px; margin:4px 0 0;">Pet, feed & earn coins</p>
+      </div>
+      <div class="app-card" onclick="switchTab('calm', document.querySelectorAll('.nav-btn')[2])">
+        <span class="app-icon">🫧</span>
+        <strong>Calm Corner</strong>
+        <p style="font-size:12px; margin:4px 0 0;">Guided breathing</p>
+      </div>
+      <div class="app-card" onclick="switchTab('wall', document.querySelectorAll('.nav-btn')[3])">
+        <span class="app-icon">💌</span>
+        <strong>Check-In Wall</strong>
+        <p style="font-size:12px; margin:4px 0 0;">Daily ESSA diary</p>
+      </div>
+      <div class="app-card" onclick="switchTab('save', document.querySelectorAll('.nav-btn')[4])">
+        <span class="app-icon">🎒</span>
+        <strong>Save & Backup</strong>
+        <p style="font-size:12px; margin:4px 0 0;">Keep your progress safe</p>
+      </div>
     </div>
   </div>
 
-  <div class="post-box">
-    <h2 style="margin-top: 0; color: #3a7d5c;">💬 ESSA Check-In Wall</h2>
-    <p style="font-size: 14px;">Share what you and your ESSA are up to today! (Saved on your device)</p>
-    <input type="text" id="authorInput" placeholder="Your Nickname & ESSA's Name...">
-    <textarea id="postInput" rows="3" placeholder="Write a cozy update..."></textarea>
-    <button onclick="addPost()">Post Update</button>
-    <div id="feed"></div>
+  <!-- CARE ROOM -->
+  <div id="care" class="screen">
+    <div class="box">
+      <h2 style="margin-top:0; color:#db2777;">🧸 ESSA Play & Care Room</h2>
+      <select id="petEmoji" onchange="saveState()">
+        <option value="🐶">🐶 Puppy ESSA</option>
+        <option value="🐱">🐱 Kitty ESSA</option>
+        <option value="🐮">🐮 MooCow ESSA</option>
+        <option value="🐰">🐰 Bunny ESSA</option>
+        <option value="🐻">🐻 Teddy Bear ESSA</option>
+        <option value="🦊">🦊 Fox ESSA</option>
+      </select>
+      <input type="text" id="petName" placeholder="Name your ESSA..." onchange="saveState()">
+      
+      <div class="pet-stage" id="petDisplay" onclick="petEssa()">🐶</div>
+      <p id="petStatus" style="font-weight:bold; color:#7e22ce;">Tap your ESSA to give head pats! (+2 coins)</p>
+      
+      <div style="text-align:left; font-size:13px; font-weight:bold;">💖 Happiness & Comfort: <span id="happyVal">70</span>%</div>
+      <div class="meter-wrap"><div class="meter-fill" id="happyBar"></div></div>
+
+      <button class="action-btn" onclick="feedEssa()">🍓 Give Treat (-5 coins)</button>
+      <button class="action-btn" onclick="brushEssa()">🪮 Brush Fur (+5 coins)</button>
+    </div>
+  </div>
+
+  <!-- CALM ZONE -->
+  <div id="calm" class="screen">
+    <div class="box">
+      <h2 style="margin-top:0; color:#0284c7;">🌿 Cozy Breathing Bubble</h2>
+      <p>Hold your ESSA close. Breathe in as the bubble grows, breathe out as it shrinks.</p>
+      <div class="breathe-circle">Breathe</div>
+      <button class="action-btn" onclick="claimCalmReward()">✨ I Feel Calmer (+10 Coins)</button>
+    </div>
+  </div>
+
+  <!-- CHECK-IN WALL -->
+  <div id="wall" class="screen">
+    <div class="box">
+      <h2 style="margin-top:0; color:#9333ea;">💬 ESSA Check-In Diary</h2>
+      <input type="text" id="authorInput" placeholder="Handler & ESSA Name...">
+      <textarea id="postInput" rows="3" placeholder="How are you and your ESSA feeling today?"></textarea>
+      <button class="action-btn" style="width:100%;" onclick="addPost()">📌 Save Entry (+5 Coins)</button>
+      <div id="feed"></div>
+    </div>
+  </div>
+
+  <!-- BACKUP -->
+  <div id="save" class="screen">
+    <div class="box">
+      <h2 style="margin-top:0; color:#059669;">💾 Backup & Restore</h2>
+      <p style="font-size:14px;">Just like ESSAzLife World, your coins and ESSA data stay in your browser. Download a backup file so you never lose it!</p>
+      <button class="action-btn" onclick="downloadBackup()">⬇ Download Backup File</button>
+    </div>
   </div>
 
   <script>
-    function loadPosts() {
-      const posts = JSON.parse(localStorage.getItem('essaPosts') || '[]');
+    let state = JSON.parse(localStorage.getItem('essaHubData')) || {
+      coins: 50,
+      petEmoji: '🐶',
+      petName: 'Buddy',
+      happiness: 70,
+      posts: []
+    };
+
+    function saveState() {
+      state.petEmoji = document.getElementById('petEmoji').value;
+      state.petName = document.getElementById('petName').value || 'Buddy';
+      localStorage.setItem('essaHubData', JSON.stringify(state));
+      render();
+    }
+
+    function render() {
+      document.getElementById('coins').innerText = state.coins;
+      document.getElementById('petEmoji').value = state.petEmoji;
+      document.getElementById('petName').value = state.petName;
+      document.getElementById('petDisplay').innerText = state.petEmoji;
+      document.getElementById('happyVal').innerText = state.happiness;
+      document.getElementById('happyBar').style.width = state.happiness + '%';
+
       const feed = document.getElementById('feed');
       feed.innerHTML = '';
-      posts.forEach(p => {
-        feed.innerHTML += `
-          <div class="post">
-            <div class="post-author">${p.author}</div>
-            <div>${p.text}</div>
-          </div>
-        `;
+      state.posts.forEach(p => {
+        feed.innerHTML += `<div class="post"><strong>${p.author}</strong><p style="margin:4px 0 0;">${p.text}</p></div>`;
       });
     }
 
-    function addPost() {
-      const author = document.getElementById('authorInput').value.trim() || 'Anonymous Handler';
-      const text = document.getElementById('postInput').value.trim();
-      if (!text) return alert('Please write something first!');
-      const posts = JSON.parse(localStorage.getItem('essaPosts') || '[]');
-      posts.unshift({ author, text });
-      localStorage.setItem('essaPosts', JSON.stringify(posts));
-      document.getElementById('postInput').value = '';
-      loadPosts();
+    function switchTab(id, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      if (btn) btn.classList.add('active');
     }
 
-    loadPosts();
-  </script>
+    function petEssa() {
+      state.coins += 2;
+      state.happiness = Math.min(100, state.happiness + 3);
+      document.getElementById('petStatus').innerText = `${state.petName} loved that! (+2 coins 💖)`;
+      saveState();
+    }
 
+    function feedEssa() {
+      if (state.coins < 5) return alert('Not enough coins! Tap your ESSA for head pats to earn more.');
+      state.coins -= 5;
+      state.happiness = Math.min(100, state.happiness + 15);
+      document.getElementById('petStatus').innerText = `Yum! ${state.petName} ate a strawberry! 🍓`;
+      saveState();
+    }
+
+    function brushEssa() {
+      state.coins += 5;
+      state.happiness = Math.min(100, state.happiness + 8);
+      document.getElementById('petStatus').innerText = `${state.petName}'s fur is super fluffy! (+5 coins ✨)`;
+      saveState();
+    }
+
+    function claimCalmReward() {
+      state.coins += 10;
+      alert('Great job taking a deep breath with your ESSA! You earned +10 coins.');
+      saveState();
+    }
+
+    function addPost() {
+      const author = document.getElementById('authorInput').value.trim() || `${state.petName}'s Handler`;
+      const text = document.getElementById('postInput').value.trim();
+      if (!text) return alert('Write something first!');
+      state.posts.unshift({ author, text });
+      state.coins += 5;
+      document.getElementById('postInput').value = '';
+      saveState();
+    }
+
+    function downloadBackup() {
+      const blob = new Blob([JSON.stringify(state)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'ESSA-Hub-Backup.json';
+      a.click();
+    }
+
+    render();
+  </script>
 </body>
 </html>
