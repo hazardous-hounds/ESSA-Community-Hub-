@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ESSA Community Hub</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f3f7f4;
+      color: #2c3e35;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header {
+      text-align: center;
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      max-width: 500px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    h1 {
+      margin: 0 0 10px 0;
+      color: #3a7d5c;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      max-width: 500px;
+      width: 100%;
+      margin-bottom: 25px;
+    }
+    .card {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      background-color: #eaf5ee;
+    }
+    .icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .post-box {
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      max-width: 500px;
+      width: 100%;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #cce0d4;
+      border-radius: 10px;
+      box-sizing: border-box;
+      font-family: inherit;
+    }
+    button {
+      background-color: #4caf7d;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+    }
+    button:hover {
+      background-color: #3d9468;
+    }
+    .post {
+      background: #f8fbf9;
+      border-left: 4px solid #4caf7d;
+      padding: 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+    .post-author {
+      font-weight: bold;
+      color: #3a7d5c;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🐾 ESSA Community Hub</h1>
+    <p>Welcome! A cozy space for you and your Emotional Support Stuffed Animals.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card" onclick="alert('ESSA Care Log coming soon!')">
+      <div class="icon">🧸</div>
+      <strong>My ESSAs</strong>
+      <p style="font-size: 13px; margin: 5px 0 0;">Profile & care log</p>
+    </div>
+    <div class="card" onclick="alert('Calming Breathing Tool coming soon!')">
+      <div class="icon">🌿</div>
+      <strong>Calm Corner</strong>
+      <p style="font-size: 13px; margin: 5px 0 0;">Breathing & comfort</p>
+    </div>
+    <div class="card" onclick="alert('Plushie Mini-Game coming soon!')">
+      <div class="icon">🎮</div>
+      <strong>Mini-Games</strong>
+      <p style="font-size: 13px; margin: 5px 0 0;">Play & earn treats</p>
+    </div>
+    <div class="card" onclick="alert('Updates Board coming soon!')">
+      <div class="icon">📢</div>
+      <strong>Updates</strong>
+      <p style="font-size: 13px; margin: 5px 0 0;">What's new in the Hub</p>
+    </div>
+  </div>
+
+  <div class="post-box">
+    <h2 style="margin-top: 0; color: #3a7d5c;">💬 ESSA Check-In Wall</h2>
+    <p style="font-size: 14px;">Share what you and your ESSA are up to today! (Saved on your device)</p>
+    <input type="text" id="authorInput" placeholder="Your Nickname & ESSA's Name...">
+    <textarea id="postInput" rows="3" placeholder="Write a cozy update..."></textarea>
+    <button onclick="addPost()">Post Update</button>
+    <div id="feed"></div>
+  </div>
+
+  <script>
+    function loadPosts() {
+      const posts = JSON.parse(localStorage.getItem('essaPosts') || '[]');
+      const feed = document.getElementById('feed');
+      feed.innerHTML = '';
+      posts.forEach(p => {
+        feed.innerHTML += `
+          <div class="post">
+            <div class="post-author">${p.author}</div>
+            <div>${p.text}</div>
+          </div>
+        `;
+      });
+    }
+
+    function addPost() {
+      const author = document.getElementById('authorInput').value.trim() || 'Anonymous Handler';
+      const text = document.getElementById('postInput').value.trim();
+      if (!text) return alert('Please write something first!');
+      const posts = JSON.parse(localStorage.getItem('essaPosts') || '[]');
+      posts.unshift({ author, text });
+      localStorage.setItem('essaPosts', JSON.stringify(posts));
+      document.getElementById('postInput').value = '';
+      loadPosts();
+    }
+
+    loadPosts();
+  </script>
+
+</body>
+</html>
